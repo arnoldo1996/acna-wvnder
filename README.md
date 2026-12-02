@@ -1,179 +1,125 @@
-# WVNDER
+# ACNA WVNDER — ACNA Audio
 
-**ACNA Audio · simulation poly synth · two systems · motion worlds · five sources**
+WVNDER is a native **ACNA Audio** instrument (VST3 + Standalone) built with
+**JUCE 8.0.6**, **C++20** and **CMake**. It is a real native plugin, not a
+WebView wrapper.
 
-WVNDER is a native **ACNA Audio** instrument (VST3 + Standalone) refactored to
-Dillon Bastan's **Immanence** specification: a simulation-driven polysynth in
-which particle systems, cellular grids, networks and growing forms shape every
-voice. Sound sources, tuning, modulation and motion are set independently for
-**System A** and **System B**, then mixed through global reverb, delay and
-macros.
+The instrument follows the Immanence specification: two independent systems,
+22 motion modes across Vector, Cell, Network and Nature categories, six audio
+source engines, per-system tuning and modulation, a per-voice Field node swarm,
+a ring-based trigger sequencer, a dual fractal oscillator, Space and Hive
+feedback/diffusion networks, Instinct transient drive, a DRONE internal
+sequencer bed, two global macros and global reverb/delay.
 
-The current product is the native JUCE build in [`plugin/`](plugin/).
-
----
+The interface uses Brand System V1: obsidian and carbon industrial panels,
+restrained copper as the parent accent, deep teal as the product secondary, red
+destructive states, mono readouts and colour-coded lanes. Ctrl+Shift+T cycles
+Light, Dark and Technical environments. One large field view replaces the previous
+two-column panel layout; the A/B switch in the header selects which system the
+view and pages are editing.
 
 ## Screens
 
-![WVNDER main interface](docs/images/wvnder-main.png)
+![WVNDER field page](../docs/images/wvnder-field.png)
 
-*Immanent Bloom — two independent systems, motion visuals, drag-and-drop modulation and the ACNA AUTO gate.*
+*Captured with AUTO off; FIELD and FRACTAL use Recursive Bloom, the rest use Immanent Bloom.*
 
-| SHAPE | SOURCE |
+| VOICE | SHAPE |
 | --- | --- |
-| ![WVNDER visual synth tools](docs/images/wvnder-shape.png) | ![WVNDER source page](docs/images/wvnder-source.png) |
+| ![WVNDER voice page](../docs/images/wvnder-source.png) | ![WVNDER visual synth tools](../docs/images/wvnder-shape.png) |
 
-![WVNDER modulation page](docs/images/wvnder-mod.png)
-
-*MOD page: LFO and envelope editors, step sequencer, spray and the 12-slot matrix.*
-
-The screenshots are captured at 1440 × 842 from factory preset **Immanent Bloom**
-with AUTO off, so nothing is auto-playing.
-
----
-
-## Native VST3 + Standalone
-
-- **VST3 installer:** `plugin/dist/WVNDER-Setup-1.0.0.exe`
-- **Portable zip:** `plugin/dist/WVNDER-1.0.0-portable.zip`
-- **VST3 bundle:** `plugin/build/WVNDER_artefacts/Release/VST3/WVNDER.vst3`
-- **Standalone:** `plugin/build/WVNDER_artefacts/Release/Standalone/WVNDER.exe`
-
-The plugin is a real JUCE 8 / C++20 instrument. It accepts MIDI and MPE input,
-renders a stereo output, and stores its full patch in the host state or a
-`.wvnder` file. The VST3 reports **ACNA Audio** as its vendor.
-
----
-
-## What is inside
-
-### Two independent systems
-
-Each system has its own motion mode, audio source, filter, amplitude envelope,
-gain, pan, tuning and modulation matrix. Systems can run together, be copied
-with **A>B / B>A**, or switched on and off independently.
-
-### 22 motion modes in four categories
-
-| Category | Modes |
+| MOTION | MOD |
 | --- | --- |
-| **Vector** | Gravity, Chaos, Flock, Swarm, Janus, Field |
-| **Cell** | Rules, Fractals, Fluid, Ripple, Texture, Video |
-| **Network** | Neural, Circuit, Pulse, Tension, Markov |
-| **Nature** | Branch, Forest, Crystal, Mycelium, Erosion |
+| ![WVNDER motion page](../docs/images/wvnder-motion.png) | ![WVNDER modulation page](../docs/images/wvnder-mod.png) |
 
-Every mode runs a real simulation on the audio thread and publishes a
-thread-safe snapshot to the **motion view**. Modes expose their own parameters
-(speed, cohesion, viscosity, rain, symmetry and so on), plus body/listener
-counts and auto-emit controls.
+| FRACTAL | FX |
+| --- | --- |
+| ![WVNDER fractal oscillator page](../docs/images/wvnder-fractal.png) | ![WVNDER Hive and Instinct page](../docs/images/wvnder-fx.png) |
 
-### Five audio sources per system
-
-- **Tone** — morphing oscillators with FM, symmetry, ensemble, wavefold and
-  feedback.
-- **Model** — modal **Ring** or plucked **String** physical models.
-- **Recoil** — twin feedback oscillators with crossfeedback, saturation and
-  wavefolding.
-- **Mouth** — glottal source through a movable vocal-tract formant filter.
-- **Sample** — a built-in four-slot sample bank with **Classic**, **Granular**
-  and **Scrub** playback.
-
-Each source has its own algorithm selector and ten parameters.
-
-### Voices, tuning and expression
-
-- MIDI note input with **portamento** and polyphonic voice allocation.
-- **Auto-emit**: motion mode values trigger notes at a synced or free rate with
-  probability, velocity, length and octave controls.
-- **20 scales**, root, octave, pitch range and quantise on/off. Quantise can be
-  disabled for continuous motion pitch.
-- Per-note **MPE** pitch bend, pressure and timbre/CC74, with an editable bend
-  range; all MPE values are modulation sources.
-- Sustain pedal, mod wheel, channel pressure and MIDI CC74 are handled.
-
-### Modulation
-
-Per system:
-
-- 2 LFOs with sine, triangle, saw, square, random and Perlin shapes.
-- 2 ADSR modulation envelopes with repeat mode.
-- An 8-step sequencer with an editable bar editor.
-- Random spray values, velocity, pressure, timbre, bend, mod wheel, key track,
-  and both global macros.
-- A 12-slot modulation matrix with 14 destinations including pitch, cutoff,
-  resonance, pan, gain, FM, symmetry, wavefold, formant, drive, decay, sample
-  position and ensemble.
-
-### Global controls and effects
-
-- Two macros, master, voice limit, stereo spread, overdrive and mono switch.
-- Stereo reverb (mix, size, damping, width).
-- Stereo delay (time, feedback, mix).
-- Preset mixer with amount and random-mix.
-- 16 factory presets plus full patch randomisation.
+![WVNDER space page](../docs/images/wvnder-space.png)
 
 ---
 
-## UI guide
+## Artifacts
 
-The editor is resizable from 1080 × 760 up to 2200 × 1500.
+Built Release outputs for Windows x64:
 
-- **Header** — preset browser, previous/next, randomise, save/import, preset
-  menu, colour palette, **A/B**, **COPY**, **A>B / B>A**, macros, **AUTO**,
-  **PANIC**.
-- **System A / B panels** — enable, category and mode, gain/pan, motion view,
-  and four pages:
-  - **MOTION** — mode parameters, body/listener counts and auto-emit.
-  - **SOURCE** — source mode, algorithm and parameters, filter, amplitude
-    envelope, tuning.
-  - **SHAPE** — draggable ADSR envelope, live filter response, LFO waveform and
-    source-shape editor. Drag a handle to reshape the sound; double-click the
-    filter or LFO graph to cycle type/shape.
-  - **MOD** — LFOs, modulation envelopes, step sequencer, spray and the matrix.
-- **Drag modulation** — the colour-coded **DRAG MOD** strip sits above every
-  page. Drag `L1/L2`, `E1/E2`, `SEQ`, `SPRAY`, `VEL`, `PRES`, `TIMB`, `BEND`,
-  `MOD`, `KEY`, `M1` or `M2` onto any knob with a modulation destination.
-  A dot appears above the knob; drop the same source again to remove it.
-- **Motion view** — click a body to audition its pitch.
-- **AUTO** — motion auto-emit is off by default. Turn **AUTO** on (or start the
-  host transport) to let the motion engines trigger notes.
-- **Right rail** — master, voices, spread, overdrive, reverb, delay, preset mix
-  and output meter.
-- **Keyboard** — click or play to audition the current patch.
+| Artifact | Path |
+| --- | --- |
+| VST3 installer | `dist/ACNA-WVNDER-Setup-1.0.0.exe` |
+| Portable zip | `dist/WVNDER-1.0.0-portable.zip` |
+| VST3 bundle | `build/WVNDER_artefacts/Release/VST3/ACNA WVNDER.vst3` |
+| Standalone | `build/WVNDER_artefacts/Release/Standalone/ACNA WVNDER.exe` |
+| Installer source | `installer/WVNDER.iss` |
+| Offline diagnostics | `%TEMP%\wvnder-selftest\report.txt` |
 
-Keyboard shortcuts: **R** randomise the patch; **Esc** panic.
+The VST3 bundle is a folder named `ACNA WVNDER.vst3` containing
+`Contents\x86_64-win\ACNA WVNDER.vst3`. Copy the whole folder, not just the inner
+binary.
 
 ---
 
-### Presets and A/B
+## Install
 
-- 16 factory presets, plus user presets stored as `.wvnder` files in
-  `Documents\ACNA Audio\WVNDER\Presets`.
-- Header preset browser with factory/user sections, previous/next, save, import
-  and a preset menu (folder, refresh, delete, reset).
-- **A/B** stores two full patch states for fast comparison; **COPY** duplicates
-  the current state into the other slot.
-- **A>B** and **B>A** copy an entire System between the two engines.
+### Installer (recommended)
 
-### ACNA interface
+Run:
 
-WVNDER uses the ACNA Audio design language: near-black industrial panels, lime
-primary accent, teal secondary, red for destructive states, mono readouts and
-colour-coded lanes. The header shows the WVNDER wordmark with the **ACNA AUDIO**
-marker; the footer carries the ACNA/VST3 version and live transport status.
-The palette selector defaults to **ACNA** and keeps the other experimental
-palettes as options.
+```text
+dist\ACNA-WVNDER-Setup-1.0.0.exe
+```
+
+The ACNA installer requires administrator rights and installs:
+
+- the VST3 bundle to `C:\Program Files\Common Files\VST3\ACNA WVNDER.vst3`
+- the standalone, README and uninstaller under
+  `C:\Program Files\ACNA Audio\WVNDER`
+- an ACNA Audio Start Menu group and an optional desktop shortcut
+
+It also registers a standard Windows uninstaller under **Apps & features**.
+
+### Scripted install
+
+From the repository root:
+
+```powershell
+.\scripts\install-vst3.ps1
+```
+
+This copies the Release VST3 bundle into the shared VST3 folder. Run it from an
+elevated PowerShell prompt.
+
+### Portable
+
+`dist\WVNDER-1.0.0-portable.zip` contains the VST3 bundle, standalone and
+`INSTALL.txt` for machines that cannot run installers.
+
+Restart or rescan plugins in your DAW after installation.
+
+### Standalone
+
+Run `build\WVNDER_artefacts\Release\Standalone\ACNA WVNDER.exe` directly. The
+standalone uses the same editor and engine, with a QWERTY/click keyboard.
 
 ---
 
 ## Build
+
+### Requirements
+
+- Windows 10/11 x64
+- Visual Studio 2022 Build Tools with the **Desktop development with C++**
+  workload and a Windows 10/11 SDK
+- CMake 3.22 or newer
+- JUCE 8 source at `plugin/JUCE` (vendored in this repository)
+
+### Configure and build
 
 From the repository root:
 
 ```powershell
 .\scripts\build.ps1            # Release VST3 + Standalone
 .\scripts\build.ps1 -Clean     # wipe plugin\build first
-.\scripts\package.ps1          # build + installer + portable zip
 ```
 
 Manual CMake:
@@ -183,76 +129,326 @@ cmake -S plugin -B plugin\build -G "Visual Studio 17 2022" -A x64
 cmake --build plugin\build --config Release --target WVNDER_VST3 WVNDER_Standalone --parallel
 ```
 
-The installer is built with Inno Setup 6 and installs the VST3 to
-`C:\Program Files\Common Files\VST3\WVNDER.vst3` plus the standalone under
-`C:\Program Files\ACNA Audio\WVNDER`:
+`COPY_PLUGIN_AFTER_BUILD` is deliberately off so builds never write into a
+system plugin directory. Use the installer, `scripts\install-vst3.ps1`, or copy
+the bundle manually.
+
+### Build the installer and portable zip
+
+The installer is built with **Inno Setup 6**:
 
 ```powershell
 .\scripts\package.ps1
 ```
 
-Full requirements and verification details are in [`plugin/README.md`](plugin/README.md).
+The output is `dist\ACNA-WVNDER-Setup-1.0.0.exe` plus
+`dist\WVNDER-1.0.0-portable.zip`. Build the `WVNDER_VST3` target before
+packaging; the Inno script embeds the Release VST3 bundle from
+`build\WVNDER_artefacts\Release\VST3\`.
 
 ---
 
-## Architecture
+## Instrument model
 
-```text
-plugin/Source/Engine/Model.*     patch model, modes, source definitions,
-                                 scales, presets, mixing, JSON
-plugin/Source/Engine/Motion.*    22 simulations and thread-safe snapshots
-plugin/Source/Dsp/Synth.*        polyphonic voice engine, five sources,
-                                 envelopes, LFOs, matrix, reverb/delay
-plugin/Source/PluginProcessor.*  MIDI/MPE input, motion clock, auto-emit,
-                                 voice allocation and state
-plugin/Source/UI/                look-and-feel, knobs, motion view, editor
-```
+### Systems A and B
 
-Patch edits and UI work happen on the message thread. Patch changes are
-published through a `SpinLock`; the audio thread only copies the pending patch
-and never takes the UI lock for the duration of a block. Motion snapshots are
-likewise copied under a short lock for drawing.
+Each system owns:
+
+- a motion mode and its parameters,
+- body and listener counts,
+- auto-emit settings,
+- one of six audio sources and its algorithm/parameters,
+- scale, root, octave, pitch range, quantise, glide and bend range,
+- filter type/cutoff/resonance/drive/envelope/key track,
+- amplitude ADSR,
+- two modulation ADSRs, two LFOs, an 8-step sequencer and spray,
+- a 12-slot modulation matrix,
+- a Field with node count, spread, network, observer, reach, boundary and six
+  destination links,
+- a ring trigger with direction, division, probability, velocity, gate and octave,
+- gain, pan and stereo spread.
+
+Only enabled systems produce voices. MIDI notes start a voice on every enabled
+system, using a motion body to set pan/timbre and as the root of its node swarm.
+Auto-emit starts voices directly from motion values. Ring triggers start voices
+when a body crosses the ring.
+
+### Field node swarm
+
+Every voice renders 1–6 independent signal paths. Each node has its own source
+phase, detune, pan, filter state and Field value. The Field value comes from the
+node's motion body: its own value is weighted by distance from the observer,
+observer reach, and whether it sits inside the morphable boundary. Field links
+add per-node modulation to cutoff, resonance, pan, gain, pitch, FM, wavefold,
+formant, drive, decay, sample position or ensemble. Network adds cross-feedback
+from each node's neighbour before filtering.
+
+### Ring trigger
+
+The trigger watches bodies crossing a ring around the observer. Outward, inward
+or both directions can fire. In sync mode the crossings are scheduled to 1/4,
+1/8, 1/8T, 1/16, 1/16T or 1/32 divisions from the host tempo; free mode uses a
+rate in Hz. The triggered note comes from the body's motion value and the
+system scale, then velocity, gate, octave and probability are applied.
+
+### DRONE internal sequencer
+
+The header DRONE switch starts one sustained voice per enabled system while
+normal MIDI notes keep playing over it. Four modes:
+
+- HOLD: one sustained root.
+- STEP: a 16-step pattern generated from the system scale.
+- DRIFT: a slow random walk around the root.
+- ORBIT: the motion field bodies choose the note.
+
+Mode, sync, level, rate, division, drift and root live in the right rail. The motion view
+shows a 16-dot playhead while DRONE is active. DRONE is stored in the patch,
+off by default, and PANIC switches it off. It is independent of AUTO, which
+sequences transient notes.
+
+### Space network
+
+A four-line feedback delay network runs before the stereo delay and reverb.
+Four characters (Room, Plate, Resonator, Drift) change the delay lengths,
+damping and modulation. Mix, size, feedback, tone, drift and width are stored in
+the patch. The network is soft-clipped after the master stage.
+
+### Fractal source
+
+The Fractal source runs two independent orbit oscillators per voice. Each plane
+uses one of fourteen maps (Mandelbrot, Burning Ship, Ship Sine, Tricorn, Celtic,
+Phoenix, Ikeda, Henon, Tinkerbell, Standard, Gingerbreadman, Duffing, Clifford,
+Lozi). Six algorithm faders read the orbit as body, derivative, phase/angle,
+radius, phase-scanned position and radius-sync energy. Trajectory modes cover
+free, loop, fold, bounce, burst, freeze, grain, sync, reverse and feedback;
+escape handling can silence, reset, fold or wrap unstable orbits. Cross-FM,
+cross-PM, A/B mix, width, orbit speed, feedback and orbit-to-filter complete the
+engine. The FRACTAL page draws the selected plane and both orbit traces.
+
+### Hive and Instinct
+
+Hive is a diffusion delay and reverb built from feedback delay lines and four
+allpass diffusers, with low/high cut, diffusion, size, width and time
+modulation. Instinct is a transient shaper feeding a pre-drive filter, a
+saturating drive stage and a post filter, with bias, feedback, mix and output
+trim. Both are global engines on the FX page and are saved in the patch.
+
+### Motion modes
+
+| Category | Modes |
+| --- | --- |
+| Vector | Gravity, Chaos, Flock, Swarm, Janus, Field |
+| Cell | Rules, Fractals, Fluid, Ripple, Texture, Video |
+| Network | Neural, Circuit, Pulse, Tension, Markov |
+| Nature | Branch, Forest, Crystal, Mycelium, Erosion |
+
+The simulations run at 120 Hz on the audio thread. Each engine publishes a
+32 × 32 grid, body positions/values, node positions and links through a
+`SpinLock`-protected snapshot that the editor copies at 30 Hz.
+
+### Audio sources
+
+| Source | Algorithms | Summary |
+| --- | --- | --- |
+| Tone | Morph, Stack, Sync | Morphing oscillator with FM, symmetry, ensemble, wavefold, feedback |
+| Model | Ring, String | Modal bandpass bank or Karplus-Strong-style string |
+| Recoil | Twin, Cascade, Screech | Twin feedback oscillators with crossfeedback and saturation |
+| Mouth | Vowel, Whisper, Throat | Glottal pulse through three formant filters |
+| Sample | Classic, Granular, Scrub | Built-in four-slot sample bank with per-voice filter |
+| Fractal | Dual | Two orbit oscillators with fourteen maps and six algorithm views |
+
+### Modulation
+
+Sources: LFO 1/2 (including Perlin), Env 1/2, step sequencer, spray, velocity,
+pressure, timbre, bend, mod wheel, key track, Macro 1/2.
+
+Destinations: pitch, cutoff, resonance, pan, gain, FM, symmetry, wavefold,
+formant, drive, decay, sample position, ensemble.
+
+The Field is a parallel, node-local layer. Its six links reuse the same
+destination names but apply a different value to every node in a voice. Matrix
+routes are voice-wide, so a destination can be driven by both at once.
+
+### Tuning
+
+20 scale tables, root, octave, octave range, quantise on/off, portamento and
+MPE bend range. Motion values map to the selected scale; with quantise off the
+motion produces continuous pitch.
+
+### MIDI and MPE
+
+The plugin accepts MIDI note on/off, pitch bend, channel pressure, aftertouch,
+CC1 (mod wheel), CC64 (sustain) and CC74 (timbre). MPE member channels 2–16 are
+supported per voice. The plugin does not produce MIDI output.
+
+---
+
+## UI guide
+
+The editor is 1440 × 842 logical pixels by default and is resizable from
+1080 × 760 to 2200 × 1500. It uses a single field view with a row of pages
+beneath it and a compact global rail on the right.
+
+### Header
+
+WVNDER wordmark with the **ACNA AUDIO** marker. **A / B** system switch,
+preset browser with factory and user sections, previous/next, **SAVE**,
+**LOAD** (import), **...** preset menu, **RANDOM**, colour palette, **A/B**
+compare, **COPY**, **A>B / B>A** system copy, **DRONE**, **AUTO** and
+**PANIC**.
+
+**AUTO** starts motion auto-emit and the ring trigger. It is off by default, so a
+freshly loaded instance is silent until you play MIDI. In a host, starting the
+transport also allows auto-emit and ring triggers when their switches are on.
+**DRONE** is independent: it holds a sequencer bed and still lets MIDI play over
+it.
+
+User presets live in `Documents\ACNA Audio\WVNDER\Presets` as `.wvnder` files.
+The preset menu opens the folder, refreshes the list, deletes the current user
+preset and resets to Init.
+
+### System strip
+
+Enable switch, category and mode selectors, gain and pan. These apply to the
+system currently selected by the header A/B switch.
+
+### Field view
+
+The large canvas always shows the active system's simulation. The amber dot is
+the Observer; drag it to move the field centre. Its faint ellipse is Reach, and
+the ring appears when Trigger is armed. Bodies flash when they fire a ring
+trigger. Click a body to audition its pitch. The active field links are listed
+at the bottom left.
+
+### Pages
+
+- **FIELD** — amount, reach, nodes, spread, network, boundary morph/scale/spin/
+  warp, observer X/Y, the FIELD ON switch and six destination/depth link slots.
+- **VOICE** — source mode and algorithm, ten source parameters, filter
+  controls, amplitude envelope and tuning.
+- **SHAPE** — draggable ADSR graph (AMP/ENV 1/ENV 2), live filter response
+  (drag cutoff/resonance, double-click to cycle type), LFO waveform (drag
+  rate/amount, double-click to cycle shape) and a source-shape editor for the
+  current source engine.
+- **FRACTAL** — map A/B, trajectory, escape, plane/orbit view, six orbit
+  algorithm faders, points, mix, width, orbit speed, cross FM/PM, feedback and
+  orbit-to-filter. **USE FRACTAL** switches the current system to this source.
+- **MOTION** — mode parameters, bodies/listeners, auto-emit, and the RING
+  trigger with division, direction, ring radius, chance, velocity, gate and
+  octave.
+- **MOD** — LFO shapes/rates/amounts, modulation envelopes with repeat, step
+  sequencer with editable bars, spray, and 12 modulation routes.
+- **SPACE** — Space network mode and controls, reverb and delay.
+- **FX** — Hive diffusion delay/reverb and Instinct transient drive.
+
+### Drag-and-drop modulation
+
+The drag strip above the pages is always visible. Drag a source chip (`L1`,
+`L2`, `E1`, `E2`, `SEQ`, `SPRAY`, `VEL`, `PRESS`, `TIMB`, `BEND`, `MOD`, `KEY`,
+`M1`, `M2`) onto a knob. The route is added to the matrix with a default depth
+and a coloured dot appears above the knob. Drop the same source on the same knob
+again to remove it. Available destinations include cutoff, resonance, drive,
+gain, pan, FM, symmetry, wavefold, formant, decay, sample position and ensemble.
+
+Drag the amber **FIELD** chip onto a knob to add a Field link. A small amber
+diamond marks linked parameters; dropping FIELD on the same parameter again
+removes the link. Field links can also be edited directly on the FIELD page.
+
+### Right rail
+
+Master, voice limit, stereo spread, overdrive, mono, macros, output meter,
+preset mix with random mix, and the DRONE internal sequencer (mode, division,
+sync, level, rate, drift and root).
+
+### Keyboard
+
+Click the on-screen keyboard or use the computer keyboard to audition notes.
+`R` randomises the patch; `Esc` panics.
+
+---
+
+## Engine architecture
+
+- `Source/Engine/Model.*` — patch data model, 22 mode definitions, six source
+  definitions, fractal map/orbit helpers, scales, factory presets,
+  randomisation, preset mixing, Field/trigger/fractal/Space/Hive/Instinct
+  parameters and JSON serialization.
+- `Source/Engine/Motion.*` — the 22 motion simulations, ring-crossing events
+  and fixed-size visual snapshots.
+- `Source/Dsp/Synth.*` — 16-voice engine, per-voice node swarm, six audio
+  sources, dual fractal orbit state, SVF filters, ADSRs, LFOs, sequencer,
+  modulation matrix, MPE expression, Space and Hive networks, Instinct drive,
+  stereo delay, reverb and master stage.
+- `Source/PluginProcessor.*` — MIDI/MPE input, motion clock at 120 Hz,
+  auto-emit and ring-trigger scheduling, voice allocation, host BPM, state and
+  offline self-test.
+- `Source/UI/*` — ACNA look-and-feel, knobs with drag-and-drop modulation and
+  Field targets, field view with observer/ring, fractal plane/orbit view,
+  visual tools (envelope/filter/LFO/source editors), system pages and editor.
+
+Patch edits happen on the message thread. `commitPatch()` publishes a pending
+patch under a `SpinLock`; the audio thread only swaps it at block boundaries.
+Motion snapshots use the same short-lock pattern.
 
 ---
 
 ## Verification
 
-The offline self-test (`WVNDER_SELFTEST=1`) renders:
+The build was checked with:
 
-- the factory patch,
-- all five audio sources,
-- all 22 motion modes,
-- JSON round-trip,
-
-and writes `report.txt` plus `selftest.wav` to `%TEMP%\wvnder-selftest`.
-Every source and motion mode is checked for finite, non-silent output.
-
-UI snapshots can be captured with `WVNDER_SHOTS=<folder>`; the standalone
-writes the MOTION, SOURCE, SHAPE and MOD pages for both systems before exiting.
-Set `WVNDER_START_PRESET=0` to capture a factory preset instead of the Init
-patch.
+- **Release build** of `WVNDER_VST3` and `WVNDER_Standalone`.
+- **Offline self-test** (`WVNDER_SELFTEST=1`):
+  - factory patch render finite and non-silent,
+  - all six audio sources finite and non-silent,
+  - all 22 motion modes finite and non-silent,
+  - a six-node Field swarm and the ring trigger,
+  - the Fractal source and Hive + Instinct effects,
+  - the DRONE internal sequencer without MIDI input,
+  - JSON round-trip,
+  - WAV render written to `%TEMP%\wvnder-selftest\selftest.wav`.
+- **UI snapshots** (`WVNDER_SHOTS=<folder>`): FIELD, VOICE, SHAPE, FRACTAL,
+  MOTION, MOD, SPACE and FX pages for System A plus FIELD for System B,
+  written as PNGs. Set `WVNDER_START_PRESET=0` to load a factory preset before
+  the capture run.
 
 ```powershell
 $env:WVNDER_SELFTEST = "1"
-& ".\plugin\build\WVNDER_artefacts\Release\Standalone\WVNDER.exe"
+& ".\build\WVNDER_artefacts\Release\Standalone\ACNA WVNDER.exe"
 Get-Content "$env:TEMP\wvnder-selftest\report.txt"
+```
+
+```powershell
+$env:WVNDER_SHOTS = "$env:TEMP\wvnder-shots"
+& ".\build\WVNDER_artefacts\Release\Standalone\ACNA WVNDER.exe"
 ```
 
 ---
 
-## Project layout
+## Known limitations
 
-```text
-plugin/Source/Engine/Model.*     patch model, modes, sources, scales, presets
-plugin/Source/Engine/Motion.*    22 simulations and thread-safe snapshots
-plugin/Source/Dsp/Synth.*        polyphonic voice engine and effects
-plugin/Source/PluginProcessor.*  MIDI/MPE, motion clock, auto-emit, state
-plugin/Source/UI/                ACNA look-and-feel, motion view, visual tools,
-                                 drag-and-drop modulation, editor
-scripts/                         build, package and install helpers
-docs/images/                     README screenshots
-plugin/installer/                ACNA Inno Setup installer
-```
+- Windows x64 only in this build; no macOS/AU/AAX binaries.
+- The Immanence motion modes are original simulations implementing the named
+  behaviours; they do not copy the commercial plugin's internal code or exact
+  parameter ranges.
+- The Fractal source and Hive/Instinct effects are original ACNA implementations;
+  they do not copy any third-party code, maps or exact parameter ranges.
+- The sample source uses a generated internal four-slot bank; external sample
+  loading is not included.
+- Only motion snapshots are drawn; there is no separate per-mode video mode.
+- **A/B** compare and the **AUTO** run state are session-scoped and reset on
+  load; AUTO is intentionally off by default so the instrument does not start
+  playing a sequence when instantiated. **DRONE** is stored in the patch and is
+  off in Init; factory preset Recursive Bloom stores it on.
+- The plugin does not output MIDI and has no piano roll; it is a performance
+  synthesizer.
+- Generation and simulation state are not sample-accurately deterministic
+  across different block sizes.
+- The plugin is not code-signed or notarised. Windows SmartScreen may warn on
+  first launch.
 
-The repository ships native source only; the browser prototype and the previous
-piano-roll implementation have been removed.
+---
+
+## Legacy sources
+
+The repository ships native source only. The original browser prototype and
+the previous piano-roll implementation have been removed.
